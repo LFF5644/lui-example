@@ -1,0 +1,148 @@
+/* LUI Demo — Styles
+   Kompatibilitäts-Ziel: Firefox 48 / Zeit um 2015/2016.
+   Erlaubt: Flexbox (unpräfixt ok ab FF28/Chrome29), margin-Abstände (kein
+   flex-gap!), media queries, nth-of-type, ::after, transition, keyframes.
+   Verboten: CSS Grid, custom properties (var()), accent-color,
+   :focus-visible, prefers-color-scheme, inset, clamp/min/max().
+   Layout: main = Flex-Wrap; Karten flex:1 1 440px → Desktop 2 Spalten,
+   Schmalbrowser 1 Spalte, ohne Media-Query-Umschaltung. */
+
+*{box-sizing:border-box}
+
+html{background:#0b0e14}
+
+body{
+  margin:0; min-height:100vh; background:#0b0e14; color:#e6e9f2;
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:40px 16px 64px;
+}
+
+/* ---------- Hero ---------- */
+main{
+  display:flex; flex-wrap:wrap; align-items:stretch;
+  max-width:1000px; margin:0 auto;
+}
+h1{
+  width:100%; text-align:center; font-size:2.2rem; line-height:1.2;
+  margin:0 0 6px; font-weight:700; letter-spacing:.01em;
+}
+h1 span{color:#8b7cff}
+h1::after{
+  content:""; display:block; width:72px; height:3px;
+  margin:14px auto 0; border-radius:2px; background:#8b7cff;
+}
+.sub{
+  width:100%; text-align:center; color:#8b93a7;
+  margin:10px 0 30px;
+}
+
+/* ---------- Karten (Flex-Wrap) ---------- */
+.card{
+  flex:1 1 440px; margin:10px; padding:20px 22px;
+  background:#151a23; border:1px solid #262e3d; border-radius:12px;
+  transition:border-color .2s;
+}
+.card:hover{border-color:#3a4457}
+
+/* Bunte Akzente: jede Karte bekommt eine eigene Farbe (Kicker + Top-Kante) */
+.card:nth-of-type(1){border-top:3px solid #8b7cff} .card:nth-of-type(1) small{color:#8b7cff}
+.card:nth-of-type(2){border-top:3px solid #3ecfb2} .card:nth-of-type(2) small{color:#3ecfb2}
+.card:nth-of-type(3){border-top:3px solid #ff6b81} .card:nth-of-type(3) small{color:#ff6b81}
+.card:nth-of-type(4){border-top:3px solid #ffb454} .card:nth-of-type(4) small{color:#ffb454}
+.card:nth-of-type(5){border-top:3px solid #58d68d} .card:nth-of-type(5) small{color:#58d68d}
+.card:nth-of-type(6){border-top:3px solid #5aa7ff} .card:nth-of-type(6) small{color:#5aa7ff}
+
+.card h2{
+  margin:0 0 14px; font-size:1.1rem; font-weight:600; letter-spacing:.02em;
+}
+.card h2 small{
+  display:block; font-weight:400; font-size:.8rem;
+  letter-spacing:.06em; text-transform:uppercase; margin-bottom:2px;
+}
+
+/* ---------- Zeilen/Abstände (kein flex-gap → Margin-Trick) ---------- */
+.row{display:flex; flex-wrap:wrap; align-items:center; margin:-5px}
+.row>*{margin:5px}
+
+/* ---------- Buttons ---------- */
+button{
+  background:#1d2430; color:#e6e9f2; border:1px solid #313b4d;
+  border-radius:8px; padding:8px 14px; font:inherit; cursor:pointer;
+  transition:border-color .15s, background .15s;
+}
+button:hover{border-color:#8b7cff}
+button.primary{background:#8b7cff; border-color:#8b7cff; color:#0b0e14; font-weight:600}
+button.primary:hover{background:#9d8fff; border-color:#9d8fff}
+button.danger{border-color:#ff6b81; color:#ff6b81}
+button.mini{padding:4px 10px; font-size:.85rem}
+
+/* ---------- Inputs ---------- */
+input[type=text], input[type=number], input[type=password]{
+  background:#1d2430; border:1px solid #313b4d; color:#e6e9f2;
+  border-radius:8px; padding:8px 12px; font:inherit; min-width:0;
+}
+input[type=text]:focus, input[type=number]:focus, input[type=password]:focus,
+button:focus{outline:2px solid #8b7cff; outline-offset:1px}
+input[type=range]{margin:0; width:140px}
+form.row input[type=text]{flex:1 1 160px}
+
+/* ---------- Zähler ---------- */
+.big{
+  font-size:2.4rem; font-weight:700; margin:6px 0 12px;
+  font-variant-numeric:tabular-nums;
+}
+@keyframes pop{
+  0%{transform:scale(1.25); color:#3ecfb2}
+  100%{transform:scale(1)}
+}
+.pop{animation:pop .3s ease-out}
+label{color:#8b93a7}
+
+/* ---------- Farbdemo ---------- */
+.swatch{
+  height:90px; border-radius:10px; margin-bottom:14px;
+  background:#2a2f40; transition:background .3s;
+}
+
+/* ---------- Todos ---------- */
+ul.todos{list-style:none; margin:14px 0; padding:0}
+ul.todos li{
+  display:flex; align-items:center; margin:0 0 6px;
+  background:#1d2430; border-radius:8px; padding:8px 10px;
+}
+ul.todos li.done span.txt{text-decoration:line-through; color:#8b93a7}
+ul.todos span.txt{flex:1 1 auto; margin:0 10px}
+label.check{display:flex; align-items:center; color:#8b93a7}
+label.check input{margin-right:8px}
+
+/* ---------- Ampel ---------- */
+.light{
+  width:54px; height:54px; border-radius:50%; background:#242b38;
+  transition:background .15s, box-shadow .15s;
+}
+.light.on-red{background:#ff3b3b; box-shadow:0 0 18px #ff3b3b}
+.light.on-yellow{background:#ffc93b; box-shadow:0 0 18px #ffc93b}
+.light.on-green{background:#3bff6f; box-shadow:0 0 18px #3bff6f}
+
+/* ---------- Uhr ---------- */
+.clock{
+  font-size:1.6rem; margin:6px 0 10px;
+  font-variant-numeric:tabular-nums; letter-spacing:.04em;
+}
+.muted{color:#8b93a7; margin:0}
+
+/* ---------- Footer ---------- */
+footer{
+  width:100%; text-align:center; color:#8b93a7;
+  font-size:.85rem; margin-top:36px;
+}
+
+/* ---------- Schmal (Handy) ---------- */
+@media (max-width:700px){
+  body{padding:24px 10px 48px}
+  h1{font-size:1.7rem}
+  .card{flex:1 1 100%; margin:0 0 14px; padding:16px}
+  .row{margin:0}
+  .row>*{margin:0 8px 8px 0}
+  input[type=range]{width:100%; flex:1 1 100%}
+}

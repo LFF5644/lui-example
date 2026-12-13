@@ -24,7 +24,9 @@ oder im Browser (Dev-Build) beobachtet. Nicht Verifiziertes steht separat in §7
 4. **`node(CompFn, …)` nur für Komponenten-Funktionen;** DOM-Tags immer `node_dom(...)`,
    sonst `component expected, use node_dom instead`.
 5. **`hook_dom()` als Anweisung** vor dem Return-Array — sein Rückgabewert ist ein
-   HTMLElement, keine Node; im Array → `invalid node type at 0`.
+   HTMLElement, keine Node; im Array → `invalid node type at 0`. **Im Root-Component
+   erzeugt es kein Element** (rootElement ist gesetzt) → `<main>` etc. dort als
+   `node_dom(...)`-Wrapper zurückgeben.
 6. **`node_map` Item-Prop heißt `I`** (+ eigene Props). Item-Komponente braucht
    `hook_dom` als Wurzel; Items mit eindeutigen `id`.
 7. **`hook_callback`/`hook_effect`/`hook_async`: deps werden VOR die Event-Args
@@ -112,7 +114,11 @@ Für Release ggf. auf `luix.js`/`lui.js` wechseln und Selbsttest erneut laufen l
 Wurzelement der Komponente; umschließt die Return-Kinder. **Nicht** im Return-Array.
 Pro Komponente genau einmal, nie überspringen. `attrs.C`/`attrs.R` verboten.
 `attrs` muss stabil vorhanden/nicht vorhanden sein (`attributes presence`).
-*Verifiziert: src hook_dom/hook_dom_common (~2179), Browser-Fehler.*
+**Sonderfall Root:** `init(Root, rootEl)` setzt das rootElement schon vorab
+(`e.j = rootEl`); hook_dom erzeugt dann **nie** ein Element — der Descriptor wird
+ignoriert, `attrs` landen auf dem rootElement (body). Will man im Root ein echtes
+Wurzelement (z.B. `<main>`), dieses explizit als `node_dom('main', null, [...])`
+zurückgeben. *Verifiziert: src init/hook_dom + Browser-DOM (main fehlte ganz).*
 
 ### `hook_state(initial)` → `[wert, setter(wert), getter()]`
 Setter nimmt einfachen Wert (kein Updater!), re-rendert **synchron**, Array stabil.

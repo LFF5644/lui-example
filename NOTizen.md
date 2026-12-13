@@ -117,6 +117,13 @@ wie effizient es rendert; `?test=1` ist Selbsttest-Modus.
     (README-Beispiel: `hook_dom(''); return [...]`).
 12. Anzeige-Mojibake (`â€`, `fÃ¼r`) im Editor des Users: Datei ist valides
     UTF-8 (`file -i`), Browser zeigt Umlaute korrekt → nur Display-Artefakt.
+13. **`hook_dom('main')` im Root-Component = No-op**: init() setzt body als
+    rootElement (`e.j` gesetzt), hook_dom erzeugt nie ein Element → `<main>`
+    fehlte im DOM (User-Dom-Check: `main: 0, sections: 6`). Folge: altes
+    Grid-CSS UND neues Flex-CSS griffen nie → alles eine Spalte. Auch der
+    alte Selbsttest-Fehler bei `main > section.card`. Fix: `main` als
+    `node_dom('main', null, [...])`-Wrapper im Root-Return. Im Handbuch
+    (§0 Regel 5 + §3 hook_dom) nachgeschärft.
 
 ## TODO / Chat-Log (hier reinschreiben — beide Seiten!)
 ### Erledigt
@@ -134,8 +141,20 @@ wie effizient es rendert; `?test=1` ist Selbsttest-Modus.
 - [x] Selbsttest-Modus (`?test=1`, `selbtest_pruefungen`, testlog) **entfernt**
       auf User-Wunsch: „brauchen wir nich, hat auch fehler deswegen".
       window.onerror verkettert lui's Handler nur noch (Queue-Reset).
+- [x] **Layout/Design fresh**: `style.css` neu (inline-`<style>` raus, verlinkt).
+      Entscheidungen per Fragebogen: Flex-Wrap (Desktop 2 Spalten via
+      `flex:1 1 440px`, Handy 1), dunkles verfeinertes Theme, minimal + bunte
+      Akzente (Top-Kante + Kicker-Farbe je Karte via `nth-of-type`), Hero
+      zentriert mit Akzentlinie. FF48-sicher: kein Grid, kein `var()`,
+      kein flex-gap (Margin-Trick), keine modernen Pseudos.
+
+### Erledigt (13. Dez, 2)
+- [x] User-Test des neuen Layouts bestätigt („klappt xD"): 2 Spalten bei
+      1500px, 1 Spalte schmal; `main`-Fix (Bug 13) wirkt.
 
 ### Offen
+- [ ] Commit für Layout-Änderungen (style.css neu, index.html, app.js main-
+      Wrapper, Doku) wartet auf explizite Erlaubnis.
 - [ ] Firefox-DevTools-Hinweis "scroll-linked positioning effects":
       vermutlich harmlos (Seite hat keine scroll-gekoppelten Animationen);
       nur anschauen falls Ruckeln/Jank auffällt.

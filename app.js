@@ -337,18 +337,22 @@ function Geheimnis() {
 /* App-Wurzel                                                         */
 /* ------------------------------------------------------------------ */
 function App() {
-  hook_dom('main', null);
-
+  // ACHTUNG Root: hook_dom('main') wäre hier ein No-op — init() setzt body
+  // schon als rootElement, hook_dom erzeugt nie ein Element wenn e.j gesetzt
+  // ist (Descriptor wird dann ignoriert, props landen auf body). Also main
+  // explizit als Nodewraper:
   return [
-    node_dom('h1', { innerHTML: 'LUI <span>Demo</span>' }),
-    node_dom('p', { className: 'sub', innerText: 'Kleines Framework, große Wirkung — sei gegrüßt!' }),
-    node(Zaehler, null),
-    node(Farbe, null),
-    node(Todos, null),
-    node(Ampel, null),
-    node(Uhr, null),
-    node(Geheimnis, null),
-    node_dom('footer', { innerText: 'Gebaut mit lui.js · github.com/L3P3/lui' }),
+    node_dom('main', null, [
+      node_dom('h1', { innerHTML: 'LUI <span>Demo</span>' }),
+      node_dom('p', { className: 'sub', innerText: 'Kleines Framework, große Wirkung — sei gegrüßt!' }),
+      node(Zaehler, null),
+      node(Farbe, null),
+      node(Todos, null),
+      node(Ampel, null),
+      node(Uhr, null),
+      node(Geheimnis, null),
+      node_dom('footer', { innerText: 'Gebaut mit lui.js · github.com/L3P3/lui' }),
+    ]),
   ];
 }
 
