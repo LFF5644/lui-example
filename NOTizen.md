@@ -130,9 +130,12 @@ wie effizient es rendert; `?test=1` ist Selbsttest-Modus.
 - [x] `LUI-HANDBUCH.md` angelegt: autarke Fakten-Doku für KIs + Menschen
       (Regeln, Mechanik, API-Referenz, Fehler-Tabelle, Varianten-Wahl).
 - [x] `git init` + Initial-Commit (User-Erlaubnis 21:4x).
+### Erledigt (13. Dez)
+- [x] Selbsttest-Modus (`?test=1`, `selbtest_pruefungen`, testlog) **entfernt**
+      auf User-Wunsch: „brauchen wir nich, hat auch fehler deswegen".
+      window.onerror verkettert lui's Handler nur noch (Queue-Reset).
+
 ### Offen
-- [ ] `?test=1` Selbsttest einmal im Browser laufen lassen
-      (Titel "TEST OK", grünes Ergebnis-Pre, roter testlog leer).
 - [ ] Firefox-DevTools-Hinweis "scroll-linked positioning effects":
       vermutlich harmlos (Seite hat keine scroll-gekoppelten Animationen);
       nur anschauen falls Ruckeln/Jank auffällt.

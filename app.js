@@ -16,13 +16,11 @@
    - defer()/defer_end() nur außerhalb des Renderns (aus Event/Timer).
    - hook_model-Transforms pure; cmd nur aus Handlern/Timer dispatchen. */
 
-/* Fehler sofort sichtbar machen und lui's eigenen onerror (Queue-Reset)
-   mitaufrufen, statt ihn zu überschreiben. */
+/* lui's Dev-Build überschreibt window.onerror (Render-Queue-Reset) —
+   mitverketten statt ersetzen, Errors laufen über die Console. */
 const lui_onerror = window.onerror;
-window.onerror = (meldung, quelle, zeile, spalte, fehler) => {
-  const el = document.getElementById('testlog');
-  if (el) el.textContent += `FEHLER: ${meldung} (${zeile})\n`;
-  if (typeof lui_onerror === 'function') lui_onerror(meldung, quelle, zeile, spalte, fehler);
+window.onerror = (...args) => {
+  if (typeof lui_onerror === 'function') lui_onerror(...args);
   return false;
 };
 
@@ -336,65 +334,6 @@ function Geheimnis() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Selbsttest-Modus: index.html?test=1 — prüft die gerenderte Struktur */
-/* ------------------------------------------------------------------ */
-function selbtest_pruefungen() {
-  const pruefungen = [];
-  const pruefe = (name, ok) => pruefungen.push(`${ok ? 'OK' : 'FEHLT'}: ${name}`);
-
-  setTimeout(() => {
-    pruefe('Karten gerendert (6)', document.querySelectorAll('main > section.card').length === 6);
-    pruefe('Zähler-Anzeige (.big)', !!document.querySelector('p.big'));
-
-    const plus = [...document.querySelectorAll('button')].find(b => b.innerText === '+1');
-    if (plus) { plus.click(); plus.click(); }
-    const anzeige = document.querySelector('p.big');
-    pruefe('Zähler +2 nach Klick', anzeige && anzeige.innerText === '2');
-
-    const zufall = [...document.querySelectorAll('button')].find(b => b.innerText.includes('Zufallsfarbe'));
-    if (zufall) zufall.click();
-    const swatch = document.querySelector('.swatch');
-    pruefe('Zufallsfarbe gesetzt', swatch && swatch.style.background !== '');
-
-    const form = document.querySelector('form');
-    const eingabe = form && form.querySelector('input[type=text]');
-    if (eingabe) {
-      eingabe.value = 'Selbsttest-Eintrag';
-      eingabe.dispatchEvent(new Event('input', { bubbles: true }));
-      form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-    }
-    pruefe('Todo hinzugefügt (4)', document.querySelectorAll('ul.todos li').length === 4);
-
-    const weiter = [...document.querySelectorAll('button')].find(b => b.innerText.includes('Weiter'));
-    const leuchtet = [...document.querySelectorAll('.light')].findIndex(l =>
-      l.className.includes('on-green'));
-    if (weiter) weiter.click();
-    pruefe('Ampel springt rot → gruen', leuchtet === -1 &&
-      [...document.querySelectorAll('.light')].some(l => l.className.includes('on-green')));
-
-    pruefe('Uhr gefüllt', (document.querySelector('.clock') || {}).innerText?.length > 5);
-
-    const pwForm = [...document.querySelectorAll('form')].find(f => f.querySelector('input[type=password]'));
-    const pwInput = pwForm && pwForm.querySelector('input[type=password]');
-    if (pwInput) {
-      pwInput.value = 'lui';
-      pwInput.dispatchEvent(new Event('input', { bubbles: true }));
-      pwForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-    }
-    setTimeout(() => {
-      const geheimText = document.body.innerText;
-      pruefe('Geheimnis nach 800 ms sichtbar', geheimText.includes('Gesichert'));
-      pruefe('Keine Laufzeitfehler', !document.getElementById('testlog').textContent.includes('FEHLER'));
-
-      const fehlertext = pruefungen.join('\n');
-      document.title = fehlertext.includes('FEHLT') ? 'TEST FEHLGESCHLAGEN' : 'TEST OK';
-      document.body.insertAdjacentHTML('beforeend',
-        `<pre id="testergebnis" style="color:lime">${fehlertext}</pre>`);
-    }, 1200);
-  }, 100);
-}
-
-/* ------------------------------------------------------------------ */
 /* App-Wurzel                                                         */
 /* ------------------------------------------------------------------ */
 function App() {
@@ -413,18 +352,4 @@ function App() {
   ];
 }
 
-/* Log-Element MUSS vor init() existieren, sonst verpuffen Fehler
-   aus dem ersten Render (window.onerror läuft schon während init). */
-if (location.search.includes('test=1')) {
-  const log = document.createElement('pre');
-  log.id = 'testlog';
-  log.style.cssText = 'color:#f66;white-space:pre-wrap';
-  document.body.appendChild(log);
-}
-
 init(App);
-
-// Bei ?test=1 zusätzlich die Struktur-Prüfungen laufen lassen.
-if (location.search.includes('test=1')) {
-  selbtest_pruefungen();
-}

@@ -182,10 +182,14 @@ Einmalig. `rootEl.innerHTML=""` davor; `_lui_used`-Schutz gegen Doppel-Mount.
 - Listen immer `node_map` (Reorder/Reuse), nie `items.map(node)` in Loop.
 - Kontrollierte Props nur wo nötig; Slider/Text-Felder via `value`-Prop.
 
-## 6. Selbsttest-Muster
-`?test=1` in app.js: Log-Element VOR init anlegen, `window.onerror` verketten,
-nach Mount per `setTimeout` DOM-Struktur + Klicks prüfen, Ergebnis in Titel/`<pre>`.
-So läuft jedes Projekt ohne Browser-Automation testbar.
+## 6. Selbsttest-Muster (optional; in DIESEM Projekt auf User-Wunsch entfernt)
+Muster für künftige Projekte: Query-Flag (`?test=1`) schaltet Prüfungen frei;
+Log-Element VOR `init()` anlegen (onerror läuft schon während init),
+`window.onerror` des Dev-Builds verketten statt ersetzen, nach Mount per
+`setTimeout` DOM-Struktur + synthetische Klicks/Events prüfen, Ergebnis in
+`document.title` + `<pre>` schreiben. So läuft ein Projekt ohne
+Browser-Automation testbar. Fehler der Prüfungen selbst zuerst im Console-Log
+suchen, bevor man der App einen Bug schreibt.
 
 ## 7. Nicht in diesem Projekt verifiziert (nur README-Wissen, mit Vorsicht genießen)
 `hook_memo(getter,deps)`, `hook_prev(value,initial)`, `hook_sub(getter,deps)`,
