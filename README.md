@@ -12,6 +12,8 @@ python3 -m http.server 8901
 
 Dann im Browser öffnen: **http://localhost:8901/index.html** — kein Build-Schritt.
 
+<img width="1259" height="1035" alt="Bildschirmfoto zu 2026-12-13 15-27-32" src="https://github.com/user-attachments/assets/af8c918f-c781-479b-8396-33f3c18336e0" />
+
 ## Was drin ist
 
 Sechs Demokarten, jede mit einem Fokus auf lui-Features:
